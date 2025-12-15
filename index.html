@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<title>MedusaRF</title>
+<style>
+body{
+  margin:0;
+  height:100vh;
+  font-family: 'Segoe UI', sans-serif;
+  overflow:hidden;
+  background:#b20000;
+  position:relative;
+}
+
+.ribbon, .ribbon2, .candy{
+  position:absolute;
+}
+.ribbon{
+  width:120px; height:15px;
+  background: linear-gradient(45deg, green, red);
+  top:40px; left:20px; 
+}
+.ribbon2{
+  width:120px; height:15px;
+  background: linear-gradient(45deg, red, green);
+  bottom:60px; right:30px;
+}
+.candy{
+  width:15px; height:40px; background:red;
+  top:60px; right:50px;
+  border-radius:10px;
+}
+
+.pinecone{
+  width:20px; height:20px;
+  background:brown;
+  border-radius:50% 50% 50% 50% / 60% 60% 40% 40%;
+  position:absolute;
+  top:100px; left:100px;
+}
+
+.star{
+  position:absolute;
+  width:4px; height:4px;
+  background:white;
+  border-radius:50%;
+  opacity:0.8;
+  animation:twinkle 2s infinite;
+}
+@keyframes twinkle{
+  0%,100%{opacity:0.2;}
+  50%{opacity:1;}
+}
+
+.page{
+  width:90%;
+  max-width:600px;
+  height:70%;
+  margin:auto;
+  background:#bfbfbf;
+  color:#3399ff;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  padding:2em;
+  font-size:1.5em;
+  border-radius:15px;
+  box-shadow:0 0 20px rgba(0,0,0,0.2);
+  position:absolute;
+  top:50%;
+  left:50%;
+  transform: translate(-50%,-50%);
+}
+
+#nextBtn, #prevBtn{
+  position: fixed;
+  bottom: 20px;
+  font-size:50px;
+  background:none;
+  border:none;
+  color:#3399ff;
+  cursor:pointer;
+  z-index:100;
+}
+#nextBtn{right:20px;}
+#prevBtn{left:20px;}
+#nextBtn:active,#prevBtn:active{transform:scale(0.9);}
+
+@media (max-width:600px){
+  .page{ font-size:1.2em; padding:1em;}
+  #nextBtn,#prevBtn{font-size:40px;}
+}
+</style>
+</head>
+<body>
+
+<div class="ribbon"></div>
+<div class="ribbon2"></div>
+<div class="candy"></div>
+<div class="pinecone"></div>
+<div id="stars"></div>
+
+<div class="page" id="page1">
+  Selam, bunu sana normal bir şekilde söylemek isterdim ama nasıl yazacağımı bilemedim en son bu şekilde yapmaya karar verdim
+</div>
+
+<div class="page" id="page2" style="display:none;">
+  Seninle tanıştığım ilk günden beri senden hoşlanıyorum hatta hoşlanmanın bir tık ötesi zaten biliyorsun bunu diye düşünüyorum<br><br>
+  Ne yaparsam yapayım buna engel olamadım sen birşey yapmasan bile duygularım azalmıyor aksine daha çok artıyor çok saçma biliyorum ama durum böyle
+</div>
+
+<button id="prevBtn" onclick="prevPage()">&#8592;</button>
+<button id="nextBtn" onclick="nextPage()">&#8594;</button>
+
+<script>
+let current=1;
+
+function nextPage(){
+  const page1=document.getElementById('page1');
+  const page2=document.getElementById('page2');
+  if(current===1){
+    page1.style.display='none';
+    page2.style.display='flex';
+    current=2;
+  }
+}
+function prevPage(){
+  const page1=document.getElementById('page1');
+  const page2=document.getElementById('page2');
+  if(current===2){
+    page2.style.display='none';
+    page1.style.display='flex';
+    current=1;
+  }
+}
+
+function createStars(){
+  const starsContainer=document.getElementById('stars');
+  for(let i=0;i<50;i++){
+    const star=document.createElement('div');
+    star.className='star';
+    star.style.top=Math.random()*100+'%';
+    star.style.left=Math.random()*100+'%';
+    star.style.width=2+Math.random()*3+'px';
+    star.style.height=2+Math.random()*3+'px';
+    star.style.animationDuration=(1+Math.random()*2)+'s';
+    starsContainer.appendChild(star);
+  }
+}
+createStars();
+</script>
+
+</body>
+</html>
